@@ -1,0 +1,18 @@
+[Unit]
+Description=Job Portal FastAPI Application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jobportal
+Group=jobportal
+WorkingDirectory=/opt/jobportal-api
+EnvironmentFile=/opt/jobportal-api/.env
+# Listens on port 8000 for Layer-2 ALB Target Group (cloudbinary-dev-jobportal-api)
+ExecStart=/opt/jobportal-api/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
