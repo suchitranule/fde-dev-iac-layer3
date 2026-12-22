@@ -1,5 +1,16 @@
+
 FROM nginx:alpine
 
-COPY . /usr/share/nginx/html
+# Remove the default Nginx configuration
+RUN rm /etc/nginx/conf.d/default.conf
+
+# Copy our existing Nginx configuration
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Create the application document root
+RUN mkdir -p /var/www/jobportal
+
+# Copy UI files into the Nginx document root
+COPY . /var/www/jobportal/
 
 EXPOSE 80
