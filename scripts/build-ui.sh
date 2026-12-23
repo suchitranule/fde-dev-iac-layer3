@@ -4,8 +4,7 @@ set -euo pipefail
 
 LAYER3_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 source "$LAYER3_DIR/config.env"
-source "$LAYER3_DIR/scripts/common.sh"
-: "${ARTIFACT_BUCKET:?ARTIFACT_BUCKET required}"
+#source "$LAYER3_DIR/scripts/common.sh"
 
 COMMIT_HASH="$(echo "${CODEBUILD_RESOLVED_SOURCE_VERSION:-$(git rev-parse --short HEAD 2>/dev/null || echo local)}" | cut -c 1-7)"
 RELEASE_VERSION="${RELEASE_VERSION:-$(date -u +%Y%m%d-%H%M%S)-${COMMIT_HASH}}"
